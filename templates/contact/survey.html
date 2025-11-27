@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="survey-page">
+    <div class="container">
+        <div class="survey-container" data-aos="fade-up">
+            <div class="survey-progress-bar">
+                <div class="survey-progress-fill" id="surveyProgressFill"></div>
+            </div>
+            <div class="survey-step-indicator">
+                Qadam <span id="currentStepNum">1</span> dan 8
+            </div>
+            
+            <div class="survey-questions">
+                <div class="survey-question active" data-step="1">
+                    <h3>Siz "Issiqlik elektr stansiyalari" AJ tomonidan o'tkazilayotgan so'rovnomada ishtirok etmoqchimisiz?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="ha">Ha</button>
+                        <button class="survey-option" data-value="yoq">Yo'q</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="2">
+                    <h3>Siz "Issiqlik elektr stansiyalari" AJ veb-saytidan qancha tez-tez foydalanasiz?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="kundalik">Har kuni</button>
+                        <button class="survey-option" data-value="haftalik">Haftada bir necha marta</button>
+                        <button class="survey-option" data-value="oylik">Oyda bir necha marta</button>
+                        <button class="survey-option" data-value="kamdan-kam">Kamdan-kam</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="3">
+                    <h3>Veb-saytda kerakli ma'lumotlarni topish qanchalik oson?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="juda-oson">Juda oson</button>
+                        <button class="survey-option" data-value="oson">Oson</button>
+                        <button class="survey-option" data-value="qiyin">Qiyin</button>
+                        <button class="survey-option" data-value="juda-qiyin">Juda qiyin</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="4">
+                    <h3>Veb-saytdagi ma'lumotlar qanchalik dolzarb va to'liq?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="juda-yaxshi">Juda yaxshi</button>
+                        <button class="survey-option" data-value="yaxshi">Yaxshi</button>
+                        <button class="survey-option" data-value="qoniqarli">Qoniqarli</button>
+                        <button class="survey-option" data-value="yomon">Yomon</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="5">
+                    <h3>Elektron qabulxona xizmati sifatini qanday baholaysiz?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="5">5 - A'lo</button>
+                        <button class="survey-option" data-value="4">4 - Yaxshi</button>
+                        <button class="survey-option" data-value="3">3 - Qoniqarli</button>
+                        <button class="survey-option" data-value="2">2 - Yomon</button>
+                        <button class="survey-option" data-value="1">1 - Juda yomon</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="6">
+                    <h3>Murojaatlaringizga javob olish tezligidan qoniqasizmi?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="juda-tez">Juda tez</button>
+                        <button class="survey-option" data-value="tez">Tez</button>
+                        <button class="survey-option" data-value="sekin">Sekin</button>
+                        <button class="survey-option" data-value="juda-sekin">Juda sekin</button>
+                        <button class="survey-option" data-value="murojaat-qilmadim">Murojaat qilmadim</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="7">
+                    <h3>Jamiyat faoliyati haqidagi ma'lumotlar ochiqligini qanday baholaysiz?</h3>
+                    <div class="survey-options">
+                        <button class="survey-option" data-value="5">5 - Juda ochiq</button>
+                        <button class="survey-option" data-value="4">4 - Ochiq</button>
+                        <button class="survey-option" data-value="3">3 - O'rtacha</button>
+                        <button class="survey-option" data-value="2">2 - Yopiq</button>
+                        <button class="survey-option" data-value="1">1 - Juda yopiq</button>
+                    </div>
+                </div>
+                
+                <div class="survey-question" data-step="8">
+                    <h3>Qo'shimcha fikr va takliflaringiz bo'lsa yozing:</h3>
+                    <div class="survey-textarea">
+                        <textarea id="surveyComment" rows="5" placeholder="Fikr va takliflaringiz..."></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-lg" id="submitSurvey">
+                        <i class="fas fa-check"></i> So'rovnomani yakunlash
+                    </button>
+                </div>
+                
+                <div class="survey-complete" data-step="complete">
+                    <div class="survey-complete__icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Rahmat!</h3>
+                    <p>So'rovnomada ishtirok etganingiz uchun tashakkur. Sizning fikringiz biz uchun muhim!</p>
+                    <a href="{% url 'core:home' %}" class="btn btn-primary">Bosh sahifaga qaytish</a>
+                </div>
+            </div>
+            
+            <div class="survey-nav">
+                <button class="btn btn-outline" id="surveyPrev" disabled>
+                    <i class="fas fa-arrow-left"></i> Orqaga
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let currentStep = 1;
+    const totalSteps = 8;
+    const answers = {};
+    
+    const questions = document.querySelectorAll('.survey-question');
+    const progressFill = document.getElementById('surveyProgressFill');
+    const stepNum = document.getElementById('currentStepNum');
+    const prevBtn = document.getElementById('surveyPrev');
+    
+    function updateProgress() {
+        progressFill.style.width = `${(currentStep / totalSteps) * 100}%`;
+        stepNum.textContent = currentStep;
+        prevBtn.disabled = currentStep === 1;
+    }
+    
+    function showStep(step) {
+        questions.forEach(q => q.classList.remove('active'));
+        const targetQuestion = document.querySelector(`.survey-question[data-step="${step}"]`);
+        if (targetQuestion) {
+            targetQuestion.classList.add('active');
+        }
+        updateProgress();
+    }
+    
+    function saveAnswer(step, value) {
+        answers[step] = value;
+        
+        fetch('{% url "contact:survey_submit" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({step: step, answer: value})
+        });
+    }
+    
+    document.querySelectorAll('.survey-option').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const question = this.closest('.survey-question');
+            const step = parseInt(question.dataset.step);
+            const value = this.dataset.value;
+            
+            question.querySelectorAll('.survey-option').forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            saveAnswer(step, value);
+            
+            if (step < totalSteps) {
+                setTimeout(() => {
+                    currentStep = step + 1;
+                    showStep(currentStep);
+                }, 300);
+            }
+        });
+    });
+    
+    document.getElementById('submitSurvey').addEventListener('click', function() {
+        const comment = document.getElementById('surveyComment').value;
+        saveAnswer(8, comment);
+        
+        questions.forEach(q => q.classList.remove('active'));
+        document.querySelector('.survey-complete').classList.add('active');
+        document.querySelector('.survey-nav').style.display = 'none';
+    });
+    
+    prevBtn.addEventListener('click', function() {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+    
+    updateProgress();
+});
+</script>
+{% endblock %}

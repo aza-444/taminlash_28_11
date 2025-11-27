@@ -1,0 +1,169 @@
+{% load static %}
+<footer class="footer">
+    <div class="footer-partners">
+        <div class="container">
+            <h3 class="section-title">Foydali davlat veb-saytlari</h3>
+            <div class="swiper partners-swiper">
+                <div class="swiper-wrapper">
+                    {% for partner in partners %}
+                    <div class="swiper-slide">
+                        <a href="{{ partner.link }}" target="_blank" class="partner-card">
+                            {% if partner.logo %}
+                            <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">
+                            {% else %}
+                            <img src="{% static 'images/partners/default.png' %}" alt="{{ partner.name }}">
+                            {% endif %}
+                            <span>{{ partner.name }}</span>
+                        </a>
+                    </div>
+                    {% empty %}
+                    <div class="swiper-slide">
+                        <a href="https://president.uz" target="_blank" class="partner-card">
+                            <img src="{% static 'images/partners/president.png' %}" alt="Prezident">
+                            <span>O'zbekiston Respublikasi Prezidenti</span>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://gov.uz" target="_blank" class="partner-card">
+                            <img src="{% static 'images/partners/gov.png' %}" alt="Hukumat portali">
+                            <span>Vazirlar Mahkamasi</span>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://minenergy.uz" target="_blank" class="partner-card">
+                            <img src="{% static 'images/partners/energy.png' %}" alt="Energetika vazirligi">
+                            <span>Energetika vazirligi</span>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://my.gov.uz" target="_blank" class="partner-card">
+                            <img src="{% static 'images/partners/mygov.png' %}" alt="My.gov.uz">
+                            <span>Yagona interaktiv davlat xizmatlari</span>
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="https://lex.uz" target="_blank" class="partner-card">
+                            <img src="{% static 'images/partners/lex.png' %}" alt="Lex.uz">
+                            <span>Qonunchilik ma'lumotlari bazasi</span>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-trust">
+        <div class="container">
+            <div class="trust-stats">
+                <h3>Ishonch telefoni statistikasi:</h3>
+                <div class="trust-stats__grid">
+                    <div class="trust-stat">
+                        <span class="trust-stat__number">{{ trust_stats.total_calls|default:"400" }}</span>
+                        <span class="trust-stat__label">Qo'ng'iroqlar soni</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-stat__number">{{ trust_stats.rating_5|default:"185" }}</span>
+                        <span class="trust-stat__label">5 qo'yganlar soni</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-stat__number">{{ trust_stats.rating_4|default:"66" }}</span>
+                        <span class="trust-stat__label">4 qo'yganlar soni</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-stat__number">{{ trust_stats.rating_3|default:"45" }}</span>
+                        <span class="trust-stat__label">3 qo'yganlar soni</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-stat__number">{{ trust_stats.rating_2|default:"33" }}</span>
+                        <span class="trust-stat__label">2 qo'yganlar soni</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-stat__number">{{ trust_stats.rating_1|default:"71" }}</span>
+                        <span class="trust-stat__label">1 qo'yganlar soni</span>
+                    </div>
+                </div>
+                <a href="{% url 'contact:virtual' %}" class="btn btn-primary">
+                    <i class="fas fa-user-tie"></i>
+                    Boshqaruv raisining virtual qabulxonasi
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="{% url 'core:home' %}" class="footer-logo">
+                        <img src="{% static 'images/logo-white.svg' %}" alt="TPP Logo">
+                        <div class="logo-text">
+                            <span>Issiqlik elektr stansiyalari</span>
+                            <span>Aksiyadorlik jamiyati</span>
+                        </div>
+                    </a>
+                    <p class="footer-about">
+                        O'zbekiston Respublikasi Issiqlik Elektr Stansiyalari Aksiyadorlik Jamiyati - mamlakatning yetakchi energetika kompaniyasi
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Tezkor havolalar</h4>
+                    <ul>
+                        <li><a href="{% url 'news:list' %}">Yangiliklar</a></li>
+                        <li><a href="{% url 'pages:tender_list' %}">Tender va tanlovlar</a></li>
+                        <li><a href="{% url 'pages:vacancy_list' %}">Vakansiyalar</a></li>
+                        <li><a href="{% url 'contact:contact' %}">Elektron qabulxona</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Bog'lanish</h4>
+                    <ul class="footer-contacts">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>100000, Toshkent sh., Navoiy ko'chasi, 1-uy</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+998712000000">+998 71 200 00 00</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@tpp.uz">info@tpp.uz</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ijtimoiy tarmoqlar</h4>
+                    <div class="footer-social">
+                        <a href="https://t.me/issiqlik_elektr" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="footer-apps">
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Google Play</span>
+                        </a>
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; {{ "now"|date:"Y" }} Issiqlik elektr stansiyalari AJ. Barcha huquqlar himoyalangan.</p>
+            <p>Sayt <a href="#">O'zbekiston energetika vazirligi</a> tizimida ishlaydi</p>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page.title }} - Issiqlik elektr stansiyalari{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.content|striptags|truncatechars:160 }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page.title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page.title }}</h1>
+    </div>
+</section>
+
+<article class="page-content">
+    <div class="container">
+        {% if page.image %}
+        <div class="page-image" data-aos="fade-up">
+            <img src="{{ page.image.url }}" alt="{{ page.title }}">
+        </div>
+        {% endif %}
+        
+        <div class="page-body" data-aos="fade-up">
+            {{ page.content|safe }}
+        </div>
+    </div>
+</article>
+{% endblock %}

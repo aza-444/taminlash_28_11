@@ -1,0 +1,353 @@
+/* Dark Mode Variables */
+html.dark-mode {
+    --primary: #4da6ff;
+    --primary-dark: #3d88ff;
+    --secondary: #4da6ff;
+    --accent: #ff8533;
+    --dark: #0f0f1a;
+    --light: #2a2a3e;
+    --text: #e0e0e0;
+    --text-light: #a0a0a0;
+    --border: #404054;
+    --shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+html.dark-mode {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+html.dark-mode body {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+html.dark-mode main {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+html.dark-mode .header {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .header-top {
+    background: #1a1a2e;
+    border-bottom: 1px solid #404054;
+}
+
+html.dark-mode .navbar {
+    background: #252538;
+    border-bottom: 1px solid #404054;
+}
+
+html.dark-mode .navbar-link {
+    color: #e0e0e0;
+}
+
+html.dark-mode .navbar-link:hover {
+    color: #4da6ff;
+}
+
+html.dark-mode .navbar-search input {
+    background: #2a2a3e;
+    border-color: #404054;
+    color: #e0e0e0;
+}
+
+html.dark-mode .navbar-search input::placeholder {
+    color: #a0a0a0;
+}
+
+html.dark-mode section {
+    background: #252538;
+    color: #e0e0e0;
+}
+
+html.dark-mode .quick-links {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .quick-link-card {
+    background: #2a2a3e;
+    border-color: #404054;
+    color: #e0e0e0;
+}
+
+html.dark-mode .quick-link-card:hover {
+    background: #0066cc;
+    border-color: #4da6ff;
+    color: white;
+}
+
+html.dark-mode .quick-link-card i {
+    color: #a0a0a0;
+}
+
+html.dark-mode .quick-link-card:hover i {
+    color: white;
+}
+
+html.dark-mode .press-center {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .section-title {
+    color: #e0e0e0;
+}
+
+html.dark-mode .press-tab {
+    color: #a0a0a0;
+    border-bottom-color: transparent;
+}
+
+html.dark-mode .press-tab:hover {
+    color: #e0e0e0;
+}
+
+html.dark-mode .press-tab.active {
+    color: #4da6ff;
+    border-bottom-color: #4da6ff;
+}
+
+html.dark-mode .news-card {
+    background: #2a2a3e;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+html.dark-mode .news-card__content {
+    background: #2a2a3e;
+    color: #e0e0e0;
+}
+
+html.dark-mode .news-card__content h3 {
+    color: #e0e0e0;
+}
+
+html.dark-mode .news-card__date {
+    background: #0066cc;
+}
+
+html.dark-mode .map-section {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .uzbekistan-map {
+    border: 1px solid #404054;
+}
+
+html.dark-mode .map-stat {
+    background: #2a2a3e;
+    border-color: #404054;
+    color: #e0e0e0;
+}
+
+html.dark-mode .map-stat__value {
+    color: #4da6ff;
+}
+
+html.dark-mode .map-stat__label {
+    color: #a0a0a0;
+}
+
+html.dark-mode .statistics {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .stat-card {
+    background: #2a2a3e;
+    border-color: #404054;
+    color: #e0e0e0;
+}
+
+html.dark-mode .stat-value {
+    color: #4da6ff;
+}
+
+html.dark-mode .stat-label {
+    color: #a0a0a0;
+}
+
+html.dark-mode .history-section {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .history-content h2 {
+    color: #e0e0e0;
+}
+
+html.dark-mode .history-content p {
+    color: #a0a0a0;
+}
+
+html.dark-mode .history-year {
+    color: #4da6ff;
+}
+
+html.dark-mode .footer {
+    background: #252538;
+    border-top: 1px solid #404054;
+}
+
+html.dark-mode .footer-partners {
+    background: #252538;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .footer-main {
+    background: #252538;
+}
+
+html.dark-mode .footer-col {
+    color: #e0e0e0;
+}
+
+html.dark-mode .footer-col h4 {
+    color: #e0e0e0;
+}
+
+html.dark-mode .footer-col a {
+    color: #a0a0a0;
+}
+
+html.dark-mode .footer-col a:hover {
+    color: #4da6ff;
+}
+
+html.dark-mode .footer-about {
+    color: #a0a0a0;
+}
+
+html.dark-mode .footer-contacts {
+    color: #a0a0a0;
+}
+
+html.dark-mode .footer-contacts i {
+    color: #4da6ff;
+}
+
+html.dark-mode .footer-social a {
+    background: #2a2a3e;
+    color: #4da6ff;
+    border: 1px solid #404054;
+}
+
+html.dark-mode .footer-social a:hover {
+    background: #0066cc;
+    color: white;
+    border-color: #0066cc;
+}
+
+html.dark-mode .footer-bottom {
+    border-top-color: #404054;
+    color: #a0a0a0;
+}
+
+html.dark-mode .footer-trust {
+    background: #2a2a3e;
+    border-bottom-color: #404054;
+}
+
+html.dark-mode .trust-stat {
+    background: #252538;
+    border-color: #404054;
+    color: #e0e0e0;
+}
+
+html.dark-mode .trust-stat__number {
+    color: #4da6ff;
+}
+
+html.dark-mode .trust-stat__label {
+    color: #a0a0a0;
+}
+
+html.dark-mode .dropdown-menu {
+    background: #2a2a3e;
+    border-color: #404054;
+}
+
+html.dark-mode .dropdown-menu li a {
+    color: #e0e0e0;
+}
+
+html.dark-mode .dropdown-menu li a:hover {
+    background: rgba(0,102,204,0.2);
+    color: #4da6ff;
+}
+
+html.dark-mode input,
+html.dark-mode textarea,
+html.dark-mode select {
+    background: #2a2a3e;
+    border-color: #404054;
+    color: #e0e0e0;
+}
+
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+    color: #a0a0a0;
+}
+
+html.dark-mode .btn-primary {
+    background: #0066cc;
+}
+
+html.dark-mode .btn-primary:hover {
+    background: #0052a3;
+}
+
+html.dark-mode .btn {
+    background: #0066cc;
+    color: white;
+}
+
+html.dark-mode .scroll-top {
+    background: #0066cc;
+}
+
+html.dark-mode .scroll-top:hover {
+    background: #0052a3;
+}
+
+html.dark-mode .partner-card {
+    color: #e0e0e0;
+}
+
+html.dark-mode .partner-card span {
+    color: #e0e0e0;
+}
+
+html.dark-mode h1, 
+html.dark-mode h2, 
+html.dark-mode h3, 
+html.dark-mode h4, 
+html.dark-mode h5, 
+html.dark-mode h6 {
+    color: #e0e0e0;
+}
+
+html.dark-mode a {
+    color: #4da6ff;
+}
+
+html.dark-mode a:hover {
+    color: #6bb8ff;
+}
+
+html.dark-mode .survey-option {
+    border-color: #404054;
+    background: #2a2a3e;
+    color: #e0e0e0;
+}
+
+html.dark-mode .survey-option:hover {
+    border-color: #4da6ff;
+    background: rgba(77, 166, 255, 0.1);
+}

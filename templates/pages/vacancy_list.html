@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="vacancies-section">
+    <div class="container">
+        <div class="vacancies-grid">
+            {% for vacancy in vacancies %}
+            <div class="vacancy-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}0">
+                <div class="vacancy-card__header">
+                    <h3>{{ vacancy.title }}</h3>
+                    <span class="vacancy-department">{{ vacancy.department }}</span>
+                </div>
+                <div class="vacancy-card__content">
+                    <p>{{ vacancy.description|striptags|truncatechars:150 }}</p>
+                </div>
+                <div class="vacancy-card__footer">
+                    {% if vacancy.salary %}
+                    <span class="vacancy-salary">
+                        <i class="fas fa-money-bill-wave"></i> {{ vacancy.salary }}
+                    </span>
+                    {% endif %}
+                    {% if vacancy.deadline %}
+                    <span class="vacancy-deadline">
+                        <i class="fas fa-calendar"></i> {{ vacancy.deadline|date:"d.m.Y" }} gacha
+                    </span>
+                    {% endif %}
+                </div>
+                <a href="{% url 'pages:vacancy_detail' slug=vacancy.slug %}" class="btn btn-primary">
+                    Batafsil <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            {% empty %}
+            <div class="no-content" data-aos="fade-up">
+                <i class="fas fa-briefcase"></i>
+                <p>Hozircha vakansiyalar mavjud emas</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

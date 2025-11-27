@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="daily-data-section">
+    <div class="container">
+        <div class="daily-data-table" data-aos="fade-up">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sana</th>
+                        <th>Elektr energiyasi (kVt.s)</th>
+                        <th>Issiqlik energiyasi (Gkal)</th>
+                        <th>Gaz sarfi (ming m³)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in data %}
+                    <tr>
+                        <td>{{ item.date|date:"d.m.Y" }}</td>
+                        <td>{{ item.electricity_produced|floatformat:0|intcomma }}</td>
+                        <td>{{ item.heat_produced|floatformat:0|intcomma }}</td>
+                        <td>{{ item.gas_consumed|floatformat:0|intcomma }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="no-data">Ma'lumotlar mavjud emas</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="daily-data-chart" data-aos="fade-up">
+            <canvas id="dailyChart"></canvas>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('dailyChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [{% for item in data %}'{{ item.date|date:"d.m" }}'{% if not forloop.last %},{% endif %}{% endfor %}].reverse(),
+                datasets: [{
+                    label: 'Elektr energiyasi (mln kVt.s)',
+                    data: [{% for item in data %}{{ item.electricity_produced }}{% if not forloop.last %},{% endif %}{% endfor %}].reverse(),
+                    borderColor: '#0066cc',
+                    backgroundColor: 'rgba(0, 102, 204, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Issiqlik energiyasi (ming Gkal)',
+                    data: [{% for item in data %}{{ item.heat_produced }}{% if not forloop.last %},{% endif %}{% endfor %}].reverse(),
+                    borderColor: '#ff6600',
+                    backgroundColor: 'rgba(255, 102, 0, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

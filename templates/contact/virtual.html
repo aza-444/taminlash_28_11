@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+        <p class="page-subtitle" data-aos="fade-up" data-aos-delay="200">
+            Boshqaruv raisiga bevosita murojaat qilish imkoniyati
+        </p>
+    </div>
+</section>
+
+<section class="virtual-section">
+    <div class="container">
+        <div class="virtual-info" data-aos="fade-up">
+            <div class="virtual-info__icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="virtual-info__content">
+                <h2>Hurmatli fuqaro!</h2>
+                <p>Ushbu virtual qabulxona orqali siz "Issiqlik elektr stansiyalari" AJ Boshqaruv raisi va rahbariyatiga bevosita murojaat qilishingiz mumkin.</p>
+                <p>Barcha murojaatlar ko'rib chiqiladi va qonunchilikda belgilangan muddatlarda javob beriladi.</p>
+            </div>
+        </div>
+        
+        {% if messages %}
+        <div class="messages" data-aos="fade-up">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <form method="post" enctype="multipart/form-data" class="virtual-form" data-aos="fade-up">
+            {% csrf_token %}
+            
+            <div class="form-section">
+                <h3>Shaxsiy ma'lumotlar</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name">To'liq ismingiz *</label>
+                        <input type="text" id="full_name" name="full_name" required placeholder="Familiya Ism Otasining ismi">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+998 90 123 45 67">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="address">Manzil</label>
+                    <input type="text" id="address" name="address" placeholder="Viloyat, tuman, ko'cha, uy">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>Murojaat ma'lumotlari</h3>
+                <div class="form-group">
+                    <label for="message_type">Murojaat turi *</label>
+                    <select id="message_type" name="message_type" required>
+                        <option value="">Tanlang...</option>
+                        <option value="question">Savol</option>
+                        <option value="complaint">Shikoyat</option>
+                        <option value="suggestion">Taklif</option>
+                        <option value="gratitude">Minnatdorchilik</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Mavzu *</label>
+                    <input type="text" id="subject" name="subject" required placeholder="Murojaat mavzusi">
+                </div>
+                <div class="form-group">
+                    <label for="message">Murojaat matni *</label>
+                    <textarea id="message" name="message" rows="8" required placeholder="Murojaatingizni batafsil yozing..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="attachment">Fayl biriktirish</label>
+                    <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                    <span class="form-hint">PDF, DOC, DOCX, JPG, PNG - maksimum 10MB</span>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-paper-plane"></i> Murojaatni yuborish
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

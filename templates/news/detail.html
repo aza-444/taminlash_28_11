@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ news.title }} - Issiqlik elektr stansiyalari{% endblock %}
+{% block meta_description %}{{ news.excerpt|truncatechars:160 }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <a href="{% url 'news:list' %}">Yangiliklar</a>
+            <span>/</span>
+            <span>{{ news.title|truncatechars:50 }}</span>
+        </nav>
+    </div>
+</section>
+
+<article class="news-detail">
+    <div class="container">
+        <div class="news-detail__header" data-aos="fade-up">
+            <div class="news-detail__meta">
+                <span class="news-detail__date">
+                    <i class="fas fa-calendar"></i>
+                    {{ news.created_at|date:"d F Y" }}
+                </span>
+                <span class="news-detail__views">
+                    <i class="fas fa-eye"></i>
+                    {{ news.views }} ko'rish
+                </span>
+                {% if news.category %}
+                <a href="{{ news.category.get_absolute_url }}" class="news-detail__category">
+                    <i class="fas fa-folder"></i>
+                    {{ news.category.name }}
+                </a>
+                {% endif %}
+            </div>
+            <h1>{{ news.title }}</h1>
+        </div>
+        
+        <div class="news-detail__image" data-aos="fade-up">
+            <img src="{{ news.image.url }}" alt="{{ news.title }}">
+        </div>
+        
+        <div class="news-detail__content" data-aos="fade-up">
+            {{ news.content|safe }}
+        </div>
+        
+        <div class="news-detail__share" data-aos="fade-up">
+            <span>Ulashish:</span>
+            <a href="https://t.me/share/url?url={{ request.build_absolute_uri }}" target="_blank" class="share-btn telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="share-btn facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}" target="_blank" class="share-btn twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+    </div>
+</article>
+
+{% if related_news %}
+<section class="related-news">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">O'xshash yangiliklar</h2>
+        <div class="news-grid">
+            {% for item in related_news %}
+            <a href="{{ item.get_absolute_url }}" class="news-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <div class="news-card__image">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <div class="news-card__date">
+                        <span class="day">{{ item.created_at|date:"d" }}</span>
+                        <span class="month">{{ item.created_at|date:"F" }}</span>
+                        <span class="year">{{ item.created_at|date:"Y" }}</span>
+                    </div>
+                </div>
+                <div class="news-card__content">
+                    <h3>{{ item.title }}</h3>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

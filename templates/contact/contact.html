@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-form-box" data-aos="fade-right">
+                <h2>Murojaat yuborish</h2>
+                
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <form method="post" class="contact-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="name">Ismingiz *</label>
+                        <input type="text" id="name" name="name" required placeholder="Ismingizni kiriting">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+998 90 123 45 67">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Mavzu *</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Murojaat mavzusi">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Xabar *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Murojaatingizni yozing..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Yuborish
+                    </button>
+                </form>
+            </div>
+            
+            <div class="contact-info-box" data-aos="fade-left">
+                <h2>Bog'lanish ma'lumotlari</h2>
+                
+                <div class="contact-info">
+                    <div class="contact-info__item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Manzil</h4>
+                            <p>100000, Toshkent shahri, Navoiy ko'chasi, 1-uy</p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p><a href="tel:+998712000000">+998 71 200 00 00</a></p>
+                            <p><a href="tel:+998712000001">+998 71 200 00 01</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@tpp.uz">info@tpp.uz</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info__item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Ish vaqti</h4>
+                            <p>Dushanba - Juma: 09:00 - 18:00</p>
+                            <p>Shanba - Yakshanba: Dam olish</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-social">
+                    <h4>Ijtimoiy tarmoqlarda</h4>
+                    <div class="social-links">
+                        <a href="https://t.me/issiqlik_elektr" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-map" data-aos="fade-up">
+            <h2>Xaritada joylashuvimiz</h2>
+            <div id="contactMap"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const map = L.map('contactMap').setView([41.2995, 69.2401], 15);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    
+    L.marker([41.2995, 69.2401]).addTo(map)
+        .bindPopup('Issiqlik elektr stansiyalari AJ')
+        .openPopup();
+});
+</script>
+{% endblock %}

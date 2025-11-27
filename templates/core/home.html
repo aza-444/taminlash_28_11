@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-slider">
+    <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            {% for slider in sliders %}
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background-image: url('{{ slider.image.url }}');">
+                    <div class="hero-slide__overlay"></div>
+                    <div class="container">
+                        <div class="hero-slide__content" data-aos="fade-up">
+                            <h1>{{ slider.title }}</h1>
+                            {% if slider.link %}
+                            <a href="{{ slider.link }}" class="btn btn-primary">Batafsil</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background-image: url('{% static 'images/slides/slide1.jpg' %}');">
+                    <div class="hero-slide__overlay"></div>
+                    <div class="container">
+                        <div class="hero-slide__content" data-aos="fade-up">
+                            <h1>Maqsadimiz - ilg'or va muvaffaqiyatli energetika kompaniyasiga aylanish</h1>
+                            <a href="#" class="btn btn-primary">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background-image: url('{% static 'images/slides/slide2.jpg' %}');">
+                    <div class="hero-slide__overlay"></div>
+                    <div class="container">
+                        <div class="hero-slide__content" data-aos="fade-up">
+                            <h1>Ustuvor vazifalarimiz - innovatsion rivojlanish, ekologik xavfsizlik</h1>
+                            <a href="#" class="btn btn-primary">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background-image: url('{% static 'images/slides/slide3.jpg' %}');">
+                    <div class="hero-slide__overlay"></div>
+                    <div class="container">
+                        <div class="hero-slide__content" data-aos="fade-up">
+                            <h1>Hamkorlar bilan munosabatlarda ochiqlik, shaffoflik va konstruktiv muloqot</h1>
+                            <a href="#" class="btn btn-primary">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background-image: url('{% static 'images/slides/slide4.jpg' %}');">
+                    <div class="hero-slide__overlay"></div>
+                    <div class="container">
+                        <div class="hero-slide__content" data-aos="fade-up">
+                            <h1>Mamlakat iste'molchilariga uzluksiz va sifatli elektr energiyasini yetkazib berish</h1>
+                            <a href="#" class="btn btn-primary">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+</section>
+
+<section class="quick-links">
+    <div class="container">
+        <div class="swiper quick-links-swiper">
+            <div class="swiper-wrapper">
+                {% for link in quick_links %}
+                <div class="swiper-slide">
+                    <a href="{{ link.link }}" class="quick-link-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                        {% if link.icon %}
+                        <img src="{{ link.icon.url }}" alt="{{ link.title }}">
+                        {% else %}
+                        <i class="fas fa-link"></i>
+                        {% endif %}
+                        <span>{{ link.title }}</span>
+                    </a>
+                </div>
+                {% empty %}
+                <div class="swiper-slide">
+                    <a href="{% url 'pages:detail' slug='kasaba-uyushmasi' %}" class="quick-link-card" data-aos="fade-up">
+                        <i class="fas fa-users"></i>
+                        <span>Kasaba uyushmasi</span>
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="{% url 'pages:detail' slug='korrupsiyaga-qarshi' %}" class="quick-link-card" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Korrupsiyaga qarshi kurashish</span>
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="{% url 'pages:tender_list' %}" class="quick-link-card" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Tender va tanlovlar</span>
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="{% url 'pages:detail' slug='axborot-sorash' %}" class="quick-link-card" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Axborot so'rash tartibi</span>
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="{% url 'pages:vacancy_list' %}" class="quick-link-card" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Yangi ish o'rinlari</span>
+                    </a>
+                </div>
+                <div class="swiper-slide">
+                    <a href="{% url 'pages:detail' slug='ochiq-malumotlar' %}" class="quick-link-card" data-aos="fade-up" data-aos-delay="500">
+                        <i class="fas fa-database"></i>
+                        <span>Jamiyat ochiq ma'lumotlari</span>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="press-center">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" data-aos="fade-up">MATBUOT MARKAZI</h2>
+            <div class="press-tabs" data-aos="fade-up">
+                <button class="press-tab active" data-tab="news">Yangiliklar</button>
+                <button class="press-tab" data-tab="videos">Video</button>
+                <button class="press-tab" data-tab="daily">Kunlik ma'lumotlar</button>
+            </div>
+        </div>
+        
+        <div class="press-content">
+            <div class="press-panel active" id="news-panel">
+                <div class="press-grid">
+                    <div class="press-main">
+                        {% if latest_news %}
+                        {% with news=latest_news.0 %}
+                        <a href="{{ news.get_absolute_url }}" class="news-card news-card--large" data-aos="fade-right">
+                            <div class="news-card__image">
+                                <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                                <div class="news-card__date">
+                                    <span class="day">{{ news.created_at|date:"d" }}</span>
+                                    <span class="month">{{ news.created_at|date:"F" }}</span>
+                                    <span class="year">{{ news.created_at|date:"Y" }}</span>
+                                </div>
+                            </div>
+                            <div class="news-card__content">
+                                <h3>{{ news.title }}</h3>
+                            </div>
+                        </a>
+                        {% endwith %}
+                        {% else %}
+                        <a href="#" class="news-card news-card--large" data-aos="fade-right">
+                            <div class="news-card__image">
+                                <img src="{% static 'images/news/default.jpg' %}" alt="Yangilik">
+                                <div class="news-card__date">
+                                    <span class="day">27</span>
+                                    <span class="month">Noyabr</span>
+                                    <span class="year">2025</span>
+                                </div>
+                            </div>
+                            <div class="news-card__content">
+                                <h3>#IESbookclub: Kadrda – Eldor Nabiyev</h3>
+                            </div>
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="press-list" data-aos="fade-left">
+                        {% for news in latest_news|slice:"1:4" %}
+                        <a href="{{ news.get_absolute_url }}" class="news-item">
+                            <div class="news-item__date">
+                                <span class="day">{{ news.created_at|date:"d" }}</span>
+                                <span class="month">{{ news.created_at|date:"F" }}</span>
+                                <span class="year">{{ news.created_at|date:"Y" }}</span>
+                            </div>
+                            <h4>{{ news.title|truncatechars:80 }}</h4>
+                        </a>
+                        {% empty %}
+                        <a href="#" class="news-item">
+                            <div class="news-item__date">
+                                <span class="day">27</span>
+                                <span class="month">Noyabr</span>
+                                <span class="year">2025</span>
+                            </div>
+                            <h4>Favqulodda vaziyatlarga tayyorgarlik: "Yangi-Angren IES" AJda o'quv...</h4>
+                        </a>
+                        <a href="#" class="news-item">
+                            <div class="news-item__date">
+                                <span class="day">26</span>
+                                <span class="month">Noyabr</span>
+                                <span class="year">2025</span>
+                            </div>
+                            <h4>Farg'ona issiqlik elektr markazida qish mavsumiga tayyorgarlik...</h4>
+                        </a>
+                        <a href="#" class="news-item">
+                            <div class="news-item__date">
+                                <span class="day">26</span>
+                                <span class="month">Noyabr</span>
+                                <span class="year">2025</span>
+                            </div>
+                            <h4>"Tolimarjon IES" AJ: yashil hududlar kengaymoqda</h4>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="press-panel" id="videos-panel">
+                <div class="videos-grid">
+                    {% for video in latest_videos %}
+                    <a href="{{ video.get_absolute_url }}" class="video-card" data-aos="fade-up">
+                        <div class="video-card__image">
+                            <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}">
+                            <div class="video-card__play">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h4>{{ video.title }}</h4>
+                    </a>
+                    {% empty %}
+                    <p class="no-content">Hozircha videolar mavjud emas</p>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="press-panel" id="daily-panel">
+                <div class="daily-stats">
+                    <p class="no-content">Kunlik ma'lumotlar uchun <a href="{% url 'news:daily_data' %}">bu yerga</a> o'ting</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="statistics">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card" data-aos="fade-up">
+                <div class="stat-card__icon">
+                    <img src="{% static 'images/icons/power.svg' %}" alt="Quvvat">
+                </div>
+                <div class="stat-card__content">
+                    <span class="stat-label">Asosiy ko'rsatkichlar</span>
+                    <span class="stat-value">8 764<span class="stat-unit">MVt</span></span>
+                    <span class="stat-desc">Stansiyalarning o'rnatilgan quvvati</span>
+                </div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card__icon">
+                    <img src="{% static 'images/icons/electricity.svg' %}" alt="Elektr">
+                </div>
+                <div class="stat-card__content">
+                    <span class="stat-label">Asosiy ko'rsatkichlar</span>
+                    <span class="stat-value">32<span class="stat-unit">mlrd kvt.s</span></span>
+                    <span class="stat-desc">2024-yilda ishlab chiqarilgan elektr energiyasi</span>
+                </div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card__icon">
+                    <img src="{% static 'images/icons/capacity.svg' %}" alt="Amaldagi quvvat">
+                </div>
+                <div class="stat-card__content">
+                    <span class="stat-label">Asosiy ko'rsatkichlar</span>
+                    <span class="stat-value">6 774<span class="stat-unit">MVt</span></span>
+                    <span class="stat-desc">Stansiyalarning amaldagi quvvati</span>
+                </div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-card__icon">
+                    <img src="{% static 'images/icons/heat.svg' %}" alt="Issiqlik">
+                </div>
+                <div class="stat-card__content">
+                    <span class="stat-label">Asosiy ko'rsatkichlar</span>
+                    <span class="stat-value">11,1<span class="stat-unit">mln Gkal.s</span></span>
+                    <span class="stat-desc">2024-yilda ishlab chiqarilgan issiqlik energiyasi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="survey-section">
+    <div class="container">
+        <div class="survey-box" data-aos="fade-up">
+            <h3>Ochiqlikni ta'minlash bo'yicha onlayn so'rovnoma</h3>
+            <div class="survey-progress">
+                <span>Qadam <span id="currentStep">1</span> dan 8</span>
+            </div>
+            <div class="survey-question" id="surveyQuestion">
+                <h4>Siz "Issiqlik elektr stansiyalari" AJ tomonidan o'tkazilayotgan so'rovnomada ishtirok etmoqchimisiz?</h4>
+            </div>
+            <div class="survey-buttons"></div>
+            <div class="survey-nav"></div>
+        </div>
+        
+        <div class="contact-box" data-aos="fade-up" data-aos-delay="100">
+            <h3>Savolingiz bormi yoki "Issiqlik elektr stantsiyalari" AJ rahbariyatiga murojaat qilmoqchimisiz</h3>
+            <p>Savol yoki murojaatingizni hoziroq yozing</p>
+            <a href="{% url 'contact:contact' %}" class="btn btn-primary">
+                <i class="fas fa-envelope"></i>
+                Elektron qabulxona
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="history-section">
+    <div class="container">
+        <div class="history-content" data-aos="fade-right">
+            <h2>O'ZBEKISTON ELEKTR ENERGETIKA TIZIMINING TARIXI VA RIVOJLANISHI</h2>
+            <p>Bugungi kunda O'zbekiston energetika sektori xalq xo'jaligining eng muhim, asosiy, yuqori texnologiyali tarmog'i bo'lib, iqtisodiyotning boshqa barcha tarmoqlari va sub'ektlarining samarali ishlashini ta'minlaydi</p>
+            <div class="history-year" style="background-image: url('{% static 'images/history-year-bg.jpg' %}');">
+                <h6>1924</h6>
+            </div>
+            <a href="{% url 'pages:detail' slug='today-ies' %}" class="btn btn-primary">IES tarixini o'qing</a>
+        </div>
+        <div class="history-image" data-aos="fade-left">
+            <img src="{% static 'images/history-bg.jpg' %}" alt="IES tarixi">
+        </div>
+    </div>
+</section>
+
+<section class="map-section">
+    <div class="container-fluid">
+        <h2 class="section-title" data-aos="fade-up">Issiqlik elektr stansiyalari aksiyadorlik jamiyati tarkibi</h2>
+        <div class="map-container">
+            <div id="uzbekistanMap" class="uzbekistan-map"></div>
+            <div class="map-stats">
+                <div class="swiper map-stats-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">32<span class="map-stat__unit">mlrd kVt.s</span></span>
+                                <span class="map-stat__label">2024-yil ishlab chiqarilgan elektr energiyasi</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">11,1<span class="map-stat__unit">mln Gkal</span></span>
+                                <span class="map-stat__label">2024-yil ishlab chiqarilgan issiqlik energiyasi</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">28<span class="map-stat__unit">mlrd kvt.s</span></span>
+                                <span class="map-stat__label">2025-yilda elektr energiyasi ishlab chiqarish</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">10,6<span class="map-stat__unit">mln Gkal</span></span>
+                                <span class="map-stat__label">2025-yilda issiqlik energiyasi ishlab chiqarish</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">8</span>
+                                <span class="map-stat__label">Issiqlik elektr stansiyalari umumiy soni</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">5</span>
+                                <span class="map-stat__label">Issiqlik elektr stansiyalari soni - IES</span>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="map-stat">
+                                <span class="map-stat__value">3</span>
+                                <span class="map-stat__label">Issiqlik elektr markazlari soni - IEM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const stations = [
+    {% for station in stations %}
+    {
+        id: {{ station.id }},
+        name: "{{ station.name|escapejs }}",
+        type: "{{ station.station_type }}",
+        lat: {{ station.latitude }},
+        lng: {{ station.longitude }},
+        capacity: "{{ station.installed_capacity|escapejs }}",
+        description: "{{ station.short_description|escapejs|default:'Issiqlik elektr stansiyasi'|truncatechars:100 }}"
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+];
+</script>
+{% endblock %}

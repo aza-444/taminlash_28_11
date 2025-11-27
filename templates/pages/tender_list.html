@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="tenders-section">
+    <div class="container">
+        <div class="tenders-list">
+            {% for tender in tenders %}
+            <div class="tender-card" data-aos="fade-up">
+                <div class="tender-card__header">
+                    <span class="tender-status tender-status--{{ tender.status }}">
+                        {{ tender.get_status_display }}
+                    </span>
+                    <span class="tender-deadline">
+                        <i class="fas fa-calendar"></i>
+                        Muddat: {{ tender.deadline|date:"d.m.Y" }}
+                    </span>
+                </div>
+                <h3>{{ tender.title }}</h3>
+                <div class="tender-card__excerpt">
+                    {{ tender.description|striptags|truncatechars:200 }}
+                </div>
+                <div class="tender-card__footer">
+                    <a href="{% url 'pages:tender_detail' slug=tender.slug %}" class="btn btn-outline">
+                        Batafsil <i class="fas fa-arrow-right"></i>
+                    </a>
+                    {% if tender.attachment %}
+                    <a href="{{ tender.attachment.url }}" class="btn btn-primary" download>
+                        <i class="fas fa-download"></i> Yuklab olish
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-content" data-aos="fade-up">
+                <i class="fas fa-file-contract"></i>
+                <p>Hozircha tenderlar mavjud emas</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if tenders.has_other_pages %}
+        <div class="pagination" data-aos="fade-up">
+            {% if tenders.has_previous %}
+            <a href="?page={{ tenders.previous_page_number }}" class="pagination-btn">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            {% endif %}
+            
+            {% for num in tenders.paginator.page_range %}
+            {% if tenders.number == num %}
+            <span class="pagination-btn active">{{ num }}</span>
+            {% elif num > tenders.number|add:'-3' and num < tenders.number|add:'3' %}
+            <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+            {% endif %}
+            {% endfor %}
+            
+            {% if tenders.has_next %}
+            <a href="?page={{ tenders.next_page_number }}" class="pagination-btn">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz" class="{% if request.session.dark_mode %}dark-mode{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <title>{% block title %}O'ZENERGOTA'MINLASH AKSIYADORLIK JAMIYATI{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}O'zbekiston Respublikasi O'ZENERGOTA'MINLASH AKSIYADORLIK JAMIYATI - O'zbekiston yetakchi energetika kompaniyasi{% endblock %}">
+    <meta name="keywords" content="IES, TPP, issiqlik, elektr, stansiya, O'zbekiston, energetika, elektr energiyasi, thermal power"
+    
+    <meta property="og:title" content="{% block og_title %}Issiqlik elektr stansiyalari{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}O'zbekiston Respublikasi Issiqlik Elektr Stansiyalari Aksiyadorlik Jamiyati{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+    <meta name="theme-color" content="#0066cc">
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact-forms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% include 'includes/header.html' %}
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'includes/footer.html' %}
+    
+    <button class="scroll-top" id="scrollTop" aria-label="Yuqoriga">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'js/dark-mode.js' %}"></script>
+    <script src="{% static 'js/survey.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

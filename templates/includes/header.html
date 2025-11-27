@@ -1,0 +1,103 @@
+{% load static %}
+<header class="header">
+    <div class="header-top">
+        <div class="container">
+            <div class="header-top__left">
+                <a href="tel:+998940021444" class="header-contact">
+                    <i class="fas fa-phone"></i> +998 94 002 14 44
+                </a>
+                <a href="mailto:info@tpp.uz" class="header-contact">
+                    <i class="fas fa-envelope"></i> info@tpp.uz
+                </a>
+            </div>
+            <div class="header-top__right">
+                <div class="language-switcher">
+                    <a href="?lang=uz" class="{% if request.GET.lang != 'ru' and request.GET.lang != 'en' %}active{% endif %}">O'z</a>
+                    <a href="?lang=ru" class="{% if request.GET.lang == 'ru' %}active{% endif %}">Ру</a>
+                    <a href="?lang=en" class="{% if request.GET.lang == 'en' %}active{% endif %}">En</a>
+                </div>
+                <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="https://t.me/IES_murojaatlar_bot" target="_blank" class="social-link" title="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="#" target="_blank" class="social-link" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" target="_blank" class="social-link" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" target="_blank" class="social-link" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'core:home' %}" class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="TPP Logo">
+                <div class="logo-text">
+                    <span class="logo-title">O'ZENERGOTA'MINLASH</span>
+                    <span class="logo-subtitle">Aksiyadorlik jamiyati</span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Menyu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item dropdown">
+                    <a href="#" class="navbar-link">Jamiyat haqida <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'pages:detail' slug='today-ies' %}">Bugungi IES</a></li>
+                        <li><a href="{% url 'pages:detail' slug='tarix' %}">Tarix</a></li>
+                        <li><a href="{% url 'pages:detail' slug='rahbariyat' %}">Rahbariyat</a></li>
+                        <li><a href="{% url 'pages:detail' slug='tuzilma' %}">Tuzilma</a></li>
+                        <li><a href="{% url 'stations:list' %}">Stansiyalar</a></li>
+                    </ul>
+                </li>
+                <li class="navbar-item dropdown">
+                    <a href="#" class="navbar-link">Faoliyat <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'pages:detail' slug='strategiya' %}">Strategiya</a></li>
+                        <li><a href="{% url 'pages:detail' slug='loyihalar' %}">Loyihalar</a></li>
+                        <li><a href="{% url 'pages:detail' slug='investitsiyalar' %}">Investitsiyalar</a></li>
+                    </ul>
+                </li>
+                <li class="navbar-item dropdown">
+                    <a href="#" class="navbar-link">Matbuot markazi <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'news:list' %}">Yangiliklar</a></li>
+                        <li><a href="{% url 'news:video_list' %}">Videolar</a></li>
+                        <li><a href="{% url 'news:daily_data' %}">Kunlik ma'lumotlar</a></li>
+                    </ul>
+                </li>
+                <li class="navbar-item dropdown">
+                    <a href="#" class="navbar-link">Ochiqlik <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'pages:detail' slug='ochiq-malumotlar' %}">Ochiq ma'lumotlar</a></li>
+                        <li><a href="{% url 'pages:detail' slug='korrupsiyaga-qarshi' %}">Korrupsiyaga qarshi</a></li>
+                        <li><a href="{% url 'pages:tender_list' %}">Tender va tanlovlar</a></li>
+                        <li><a href="{% url 'pages:vacancy_list' %}">Vakansiyalar</a></li>
+                    </ul>
+                </li>
+                <li class="navbar-item">
+                    <a href="{% url 'contact:contact' %}" class="navbar-link">Aloqa</a>
+                </li>
+            </ul>
+            
+            <div class="navbar-search">
+                <form action="{% url 'core:search' %}" method="get">
+                    <input type="text" name="q" placeholder="Qidirish..." required>
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>

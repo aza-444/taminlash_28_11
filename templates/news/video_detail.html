@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ video.title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <a href="{% url 'news:video_list' %}">Videolar</a>
+            <span>/</span>
+            <span>{{ video.title|truncatechars:50 }}</span>
+        </nav>
+    </div>
+</section>
+
+<article class="video-detail">
+    <div class="container">
+        <h1 data-aos="fade-up">{{ video.title }}</h1>
+        
+        <div class="video-detail__meta" data-aos="fade-up">
+            <span><i class="fas fa-calendar"></i> {{ video.created_at|date:"d F Y" }}</span>
+            <span><i class="fas fa-eye"></i> {{ video.views }} ko'rish</span>
+        </div>
+        
+        <div class="video-detail__player" data-aos="fade-up">
+            <iframe 
+                src="{{ video.get_embed_url }}" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        {% if video.description %}
+        <div class="video-detail__description" data-aos="fade-up">
+            {{ video.description }}
+        </div>
+        {% endif %}
+        
+        <div class="video-detail__share" data-aos="fade-up">
+            <span>Ulashish:</span>
+            <a href="https://t.me/share/url?url={{ request.build_absolute_uri }}" target="_blank" class="share-btn telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="share-btn facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+    </div>
+</article>
+
+{% if related_videos %}
+<section class="related-videos">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Boshqa videolar</h2>
+        <div class="videos-grid">
+            {% for item in related_videos %}
+            <a href="{{ item.get_absolute_url }}" class="video-card" data-aos="fade-up">
+                <div class="video-card__image">
+                    <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}">
+                    <div class="video-card__play">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-card__content">
+                    <h3>{{ item.title }}</h3>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

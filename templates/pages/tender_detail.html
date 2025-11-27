@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ tender.title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <a href="{% url 'pages:tender_list' %}">Tender va tanlovlar</a>
+            <span>/</span>
+            <span>{{ tender.title|truncatechars:50 }}</span>
+        </nav>
+    </div>
+</section>
+
+<article class="tender-detail">
+    <div class="container">
+        <div class="tender-detail__header" data-aos="fade-up">
+            <span class="tender-status tender-status--{{ tender.status }}">
+                {{ tender.get_status_display }}
+            </span>
+            <h1>{{ tender.title }}</h1>
+            <div class="tender-detail__meta">
+                <span><i class="fas fa-calendar"></i> Muddat: {{ tender.deadline|date:"d F Y" }}</span>
+                <span><i class="fas fa-clock"></i> E'lon qilingan: {{ tender.created_at|date:"d F Y" }}</span>
+            </div>
+        </div>
+        
+        <div class="tender-detail__content" data-aos="fade-up">
+            {{ tender.description|safe }}
+        </div>
+        
+        {% if tender.attachment %}
+        <div class="tender-detail__attachment" data-aos="fade-up">
+            <a href="{{ tender.attachment.url }}" class="btn btn-primary btn-lg" download>
+                <i class="fas fa-download"></i> Hujjatni yuklab olish
+            </a>
+        </div>
+        {% endif %}
+        
+        <div class="tender-detail__back" data-aos="fade-up">
+            <a href="{% url 'pages:tender_list' %}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Barcha tenderlar
+            </a>
+        </div>
+    </div>
+</article>
+{% endblock %}

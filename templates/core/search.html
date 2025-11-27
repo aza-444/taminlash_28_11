@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Qidiruv: {{ query }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>Qidiruv natijalari</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">Qidiruv natijalari</h1>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="container">
+        <div class="search-form-box" data-aos="fade-up">
+            <form action="{% url 'core:search' %}" method="get" class="search-form">
+                <input type="text" name="q" value="{{ query }}" placeholder="Qidirish..." required>
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+        
+        {% if query %}
+        <div class="search-info" data-aos="fade-up">
+            <p>"<strong>{{ query }}</strong>" so'rovi bo'yicha <strong>{{ results|length }}</strong> ta natija topildi</p>
+        </div>
+        {% endif %}
+        
+        <div class="search-results">
+            {% for item in results %}
+            <div class="search-result" data-aos="fade-up">
+                <a href="{{ item.get_absolute_url }}">
+                    <h3>{{ item.title }}</h3>
+                </a>
+                {% if item.excerpt %}
+                <p>{{ item.excerpt|truncatechars:200 }}</p>
+                {% elif item.content %}
+                <p>{{ item.content|striptags|truncatechars:200 }}</p>
+                {% endif %}
+                <div class="search-result__meta">
+                    {% if item.created_at %}
+                    <span><i class="fas fa-calendar"></i> {{ item.created_at|date:"d.m.Y" }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            {% if query %}
+            <div class="no-content" data-aos="fade-up">
+                <i class="fas fa-search"></i>
+                <p>Afsuski, "{{ query }}" so'rovi bo'yicha hech narsa topilmadi</p>
+                <p>Boshqa so'zlar bilan qidirib ko'ring</p>
+            </div>
+            {% else %}
+            <div class="no-content" data-aos="fade-up">
+                <i class="fas fa-search"></i>
+                <p>Qidirish uchun so'z kiriting</p>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

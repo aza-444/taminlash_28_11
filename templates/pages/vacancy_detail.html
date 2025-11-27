@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ vacancy.title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <a href="{% url 'pages:vacancy_list' %}">Vakansiyalar</a>
+            <span>/</span>
+            <span>{{ vacancy.title }}</span>
+        </nav>
+    </div>
+</section>
+
+<article class="vacancy-detail">
+    <div class="container">
+        <div class="vacancy-detail__header" data-aos="fade-up">
+            <h1>{{ vacancy.title }}</h1>
+            <div class="vacancy-detail__meta">
+                <span class="vacancy-department"><i class="fas fa-building"></i> {{ vacancy.department }}</span>
+                {% if vacancy.salary %}
+                <span class="vacancy-salary"><i class="fas fa-money-bill-wave"></i> {{ vacancy.salary }}</span>
+                {% endif %}
+                {% if vacancy.deadline %}
+                <span class="vacancy-deadline"><i class="fas fa-calendar"></i> {{ vacancy.deadline|date:"d F Y" }} gacha</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="vacancy-detail__section" data-aos="fade-up">
+            <h2>Lavozim haqida</h2>
+            {{ vacancy.description|safe }}
+        </div>
+        
+        <div class="vacancy-detail__section" data-aos="fade-up">
+            <h2>Talablar</h2>
+            {{ vacancy.requirements|safe }}
+        </div>
+        
+        <div class="vacancy-detail__apply" data-aos="fade-up">
+            <h3>Ariza topshirish</h3>
+            <p>Ushbu vakansiyaga ariza topshirish uchun quyidagi usullardan foydalaning:</p>
+            <div class="apply-methods">
+                <a href="mailto:hr@tpp.uz" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Email orqali
+                </a>
+                <a href="{% url 'contact:contact' %}" class="btn btn-outline">
+                    <i class="fas fa-paper-plane"></i> Elektron qabulxona
+                </a>
+            </div>
+        </div>
+        
+        <div class="vacancy-detail__back" data-aos="fade-up">
+            <a href="{% url 'pages:vacancy_list' %}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Barcha vakansiyalar
+            </a>
+        </div>
+    </div>
+</article>
+{% endblock %}

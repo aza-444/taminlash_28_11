@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - Issiqlik elektr stansiyalari{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <nav class="breadcrumb" data-aos="fade-up">
+            <a href="{% url 'core:home' %}">Bosh sahifa</a>
+            <span>/</span>
+            <span>{{ page_title }}</span>
+        </nav>
+        <h1 data-aos="fade-up" data-aos-delay="100">{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="news-section">
+    <div class="container">
+        {% if category %}
+        <div class="category-info" data-aos="fade-up">
+            <h2>{{ category.name }}</h2>
+        </div>
+        {% endif %}
+        
+        <div class="news-grid">
+            {% for item in news %}
+            <a href="{{ item.get_absolute_url }}" class="news-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}0">
+                <div class="news-card__image">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    <div class="news-card__date">
+                        <span class="day">{{ item.created_at|date:"d" }}</span>
+                        <span class="month">{{ item.created_at|date:"F" }}</span>
+                        <span class="year">{{ item.created_at|date:"Y" }}</span>
+                    </div>
+                </div>
+                <div class="news-card__content">
+                    <h3>{{ item.title }}</h3>
+                    {% if item.excerpt %}
+                    <p>{{ item.excerpt|truncatechars:120 }}</p>
+                    {% endif %}
+                </div>
+            </a>
+            {% empty %}
+            <div class="no-content" data-aos="fade-up">
+                <i class="fas fa-newspaper"></i>
+                <p>Hozircha yangiliklar mavjud emas</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if news.has_other_pages %}
+        <div class="pagination" data-aos="fade-up">
+            {% if news.has_previous %}
+            <a href="?page={{ news.previous_page_number }}" class="pagination-btn">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            {% endif %}
+            
+            {% for num in news.paginator.page_range %}
+            {% if news.number == num %}
+            <span class="pagination-btn active">{{ num }}</span>
+            {% elif num > news.number|add:'-3' and num < news.number|add:'3' %}
+            <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+            {% endif %}
+            {% endfor %}
+            
+            {% if news.has_next %}
+            <a href="?page={{ news.next_page_number }}" class="pagination-btn">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
